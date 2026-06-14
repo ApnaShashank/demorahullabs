@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rahul Pathology - Diagnostics &amp; Care</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#1f4a6c",
+                        "on-tertiary-fixed-variant": "#3f484f",
+                        "tertiary-fixed": "#dbe4ed",
+                        "secondary-fixed-dim": "#a1cfd2",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002022",
+                        "inverse-surface": "#2e3132",
+                        "surface-bright": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9fa",
+                        "primary": "#00263f",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-container": "#9ba4ac",
+                        "secondary": "#396568",
+                        "on-primary-fixed": "#001d32",
+                        "primary-fixed-dim": "#a3cbf2",
+                        "surface-tint": "#396285",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#bae8eb",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#1c242b",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#3e6a6d",
+                        "on-tertiary-fixed": "#141d23",
+                        "on-surface": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#0b3c5d",
+                        "outline-variant": "#c2c7ce",
+                        "on-secondary-fixed-variant": "#204d50",
+                        "tertiary-fixed-dim": "#bfc8d0",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#bdebee",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-container": "#313a41",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-primary-container": "#7fa7cd",
+                        "on-surface-variant": "#42474e",
+                        "primary-fixed": "#cee5ff",
+                        "inverse-primary": "#a3cbf2",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline": "#72777e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Ambient Shadow Level 1 for Cards */
+        .shadow-ambient-sm {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Hide scrollbar for testimonials */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface relative pb-0 md:pb-0">
+<!-- JSON Component: TopAppBar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-primary shadow-sm z-50 flex justify-between items-center px-margin-mobile h-16 transition-transform duration-150">
+<button aria-label="Menu" class="text-primary dark:text-on-primary hover:opacity-80 transition-opacity p-2 -ml-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">
+            Rahul Pathology
+        </h1>
+<button aria-label="Account" class="text-primary dark:text-on-primary hover:opacity-80 transition-opacity p-2 -mr-2">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<main class="pt-16 pb-24 md:pb-32 max-w-container-max mx-auto overflow-hidden">
+<!-- 1. Hero Section -->
+<section class="flex flex-col relative bg-surface-container-lowest">
+<!-- Image Area -->
+<div class="w-full aspect-[4/3] md:aspect-video relative overflow-hidden bg-surface-variant">
+<img alt="" class="w-full h-full object-cover object-center absolute inset-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwvXJvtSdrIKJ8qk7GFqPyHDMwDe5KUZjzQZIA73wT8aTQEimcLDpW5LTXTtv03dDuGoL05RYJP0ajyCC5Iel3z5A4gk6yxAEfyI6FMilLHrOh_go32WK3W8596oCF4GwtnbYcI7eLH2WMRPh4nse2fsszZDxdSENfVMn9bSo1cDTUeAMH5M1urF5gb4vuOw8oqubGr6Bjh8A8z37-33f14kVXiVf95HC0nrL9Wz5pY67ecGCBJH632vtkhm1LXp3jyhccpLr6t6E"/>
+<!-- Soft gradient overlay for text readability if needed, keeping it minimal -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+</div>
+<!-- Content Area -->
+<div class="px-margin-mobile pt-8 pb-12 flex flex-col gap-6 relative z-10 -mt-12 bg-surface-container-lowest rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.03)] mx-2 border border-surface-variant border-b-0">
+<div class="flex flex-col gap-3 text-center items-center">
+<span class="inline-block px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm rounded-full tracking-wider uppercase">NABL Accredited</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Accurate Diagnostics. Trusted Care.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+                        Rahul Pathology offers advanced, semi-automated clinical testing and hassle-free home sample collection in Rajauli.
+                    </p>
+</div>
+<div class="flex flex-col gap-4 mt-2">
+<button class="w-full bg-secondary text-on-secondary font-title-md text-title-md py-4 rounded-xl shadow-ambient-sm hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">science</span>
+                        Book Home Collection
+                    </button>
+<button class="w-full bg-transparent text-primary-container border-2 border-primary-container font-title-md text-title-md py-3.5 rounded-xl hover:bg-surface-variant transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                        Upload Prescription
+                    </button>
+</div>
+</div>
+</section>
+<!-- 2. Core Value Propositions (Medical Serenity Style) -->
+<section class="py-12 px-margin-mobile bg-surface">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex items-start gap-4 p-5 bg-surface-container-lowest rounded-xl border border-surface-variant shadow-ambient-sm transition-transform hover:-translate-y-1">
+<div class="p-3 bg-surface rounded-lg text-primary-container">
+<span class="material-symbols-outlined text-[32px]">biotech</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Advanced Technology</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">State-of-the-art semi-automated analyzers for rapid results.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-5 bg-surface-container-lowest rounded-xl border border-surface-variant shadow-ambient-sm transition-transform hover:-translate-y-1">
+<div class="p-3 bg-surface rounded-lg text-primary-container">
+<span class="material-symbols-outlined text-[32px]">verified</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface mb-1">100% Accurate Reports</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Strict quality control protocols ensuring diagnostic precision.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-5 bg-surface-container-lowest rounded-xl border border-surface-variant shadow-ambient-sm transition-transform hover:-translate-y-1">
+<div class="p-3 bg-surface rounded-lg text-primary-container">
+<span class="material-symbols-outlined text-[32px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Doorstep Collection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Safe and hygienic sample collection from your home.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Popular Health Packages -->
+<section class="py-12 px-margin-mobile bg-surface-bright border-t border-b border-surface-variant">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Popular Packages</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Comprehensive screening profiles.</p>
+</div>
+<a class="text-primary-container font-label-sm text-label-sm uppercase tracking-wide flex items-center gap-1 hover:opacity-80" href="#">
+                    View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Package Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-ambient-sm relative overflow-hidden flex flex-col justify-between">
+<!-- Header Accent Line -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="pl-2 mb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md text-on-surface pr-4">Full Body Health Package</h3>
+<span class="font-title-md text-title-md text-primary-container">₹1499</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm bg-surface w-fit px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+                            64 Parameters included
+                        </div>
+</div>
+<div class="pl-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="w-full text-center text-primary-container font-label-sm text-label-sm uppercase tracking-wider py-2 hover:bg-surface rounded transition-colors">
+                            Book This Package
+                        </button>
+</div>
+</div>
+<!-- Package Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-ambient-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="pl-2 mb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md text-on-surface pr-4">Diabetes Screening</h3>
+<span class="font-title-md text-title-md text-primary-container">₹499</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm bg-surface w-fit px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">water_drop</span>
+                            12 Parameters included
+                        </div>
+</div>
+<div class="pl-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="w-full text-center text-primary-container font-label-sm text-label-sm uppercase tracking-wider py-2 hover:bg-surface rounded transition-colors">
+                            Book This Package
+                        </button>
+</div>
+</div>
+<!-- Package Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-ambient-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="pl-2 mb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md text-on-surface pr-4">Thyroid Profile</h3>
+<span class="font-title-md text-title-md text-primary-container">₹650</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm bg-surface w-fit px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">blind</span>
+                            3 Parameters (T3, T4, TSH)
+                        </div>
+</div>
+<div class="pl-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="w-full text-center text-primary-container font-label-sm text-label-sm uppercase tracking-wider py-2 hover:bg-surface rounded transition-colors">
+                            Book This Package
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Booking Form -->
+<section class="py-16 px-margin-mobile bg-surface relative">
+<!-- Contextual generic background image to demonstrate data-alt compliance as requested, kept subtle and clean -->
+<div class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" data-alt="A pristine, highly modern medical laboratory environment featuring sleek, white surfaces and semi-automated diagnostic machinery subtly visible in the out-of-focus background. The space is illuminated by cool, sterile white light that emphasizes a clinical, premium aesthetic consistent with high-end healthcare. Minimalist geometric structures and deep medical blue accents define the depth of field. The mood conveys absolute precision, hygiene, and technological authority." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnHNyT64z8EAVh5ePZ9D2eyCHmTHR86fcxDJNpJcDa2imy7ivRIPHH6rLD86XB7accd5OTsiw0-roMKjSM_2hVDDiXiYDIHyJvXqpXUAzTCNlfB9GSFWVG4-2FQgoZ_j5dV4kcizGXlaCqoQmZQspkijq1-hSYatmmJU7QfZxLRkhVInANUTCw0mxy7iIhFkJE9FCvtyP1Q-zebFP_1csB7YI6PcueAY0rA-ugNMldVg6CEtR-7wsNt1vt8GcLl76Sb6Xv2svQKVc'); background-size: cover; background-position: center;">
+</div>
+<div class="relative z-10 bg-surface-container-lowest border border-surface-variant rounded-2xl p-6 shadow-[0_10px_30px_rgba(11,60,93,0.05)]">
+<div class="text-center mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Schedule a Test</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">We will call you back to confirm the details.</p>
+</div>
+<form class="flex flex-col gap-5">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="patientName">Patient Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors outline-none placeholder:text-outline" id="patientName" placeholder="Enter full name" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="mobileNumber">Mobile Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md text-body-md">+91</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg pl-12 pr-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors outline-none placeholder:text-outline" id="mobileNumber" placeholder="10-digit number" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="testSelection">Select Test / Package</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors outline-none appearance-none" id="testSelection">
+<option disabled="" selected="" value="">Choose an option</option>
+<option value="full_body">Full Body Health Package</option>
+<option value="diabetes">Diabetes Screening</option>
+<option value="thyroid">Thyroid Profile</option>
+<option value="other">Other Test (Specify on call)</option>
+</select>
+<!-- Custom Select Arrow -->
+<div class="absolute right-10 mt-10 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="prefDate">Preferred Date</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors outline-none" id="prefDate" type="date"/>
+</div>
+<button class="mt-4 w-full bg-primary-container text-on-primary font-title-md text-title-md py-4 rounded-xl shadow-ambient-sm hover:opacity-90 transition-opacity" type="button">
+                        Request a Call Back
+                    </button>
+<p class="text-center text-xs text-on-surface-variant mt-2 font-body-md">
+                        By submitting, you agree to our Terms &amp; Privacy Policy.
+                    </p>
+</form>
+</div>
+</section>
+<!-- 5. Testimonials -->
+<section class="py-12 bg-surface-bright border-t border-surface-variant">
+<div class="px-margin-mobile mb-6">
+<div class="flex items-center gap-2 mb-2">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">5.0</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Patient Trust</h2>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto snap-x snap-mandatory gap-4 px-margin-mobile pb-6 no-scrollbar">
+<div class="min-w-[280px] w-[85%] snap-center bg-surface-container-lowest border border-surface-variant rounded-xl p-5 shadow-ambient-sm">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-4">"Very clean lab and professional staff. The home collection process was smooth and the report was delivered exactly on time via WhatsApp."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-title-md text-title-md">
+                            SK
+                        </div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Sanjay Kumar</p>
+<p class="text-xs text-on-surface-variant">Rajauli</p>
+</div>
+</div>
+</div>
+<div class="min-w-[280px] w-[85%] snap-center bg-surface-container-lowest border border-surface-variant rounded-xl p-5 shadow-ambient-sm">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-4">"Highly accurate diagnostics. My doctor always recommends Rahul Pathology. The new setup is very high-tech and reassuring."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-title-md text-title-md">
+                            RD
+                        </div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Ramesh Devi</p>
+<p class="text-xs text-on-surface-variant">Local Resident</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating WhatsApp Action Button (Contextual Secondary CTA) -->
+<a aria-label="Share Prescription via WhatsApp" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] flex items-center justify-center hover:scale-105 transition-transform" href="#">
+<!-- Using a generic chat icon since custom brand icons aren't material symbols, but 'chat' serves the clinical communication purpose well -->
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">forum</span>
+</a>
+<!-- JSON Component: Footer -->
+<footer class="w-full py-10 px-margin-mobile border-t border-outline-variant bg-tertiary dark:bg-on-tertiary-fixed text-on-tertiary dark:text-tertiary-fixed flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto font-body-md text-body-md relative z-10">
+<div class="flex flex-col gap-6 w-full md:w-1/3">
+<h2 class="font-title-md text-title-md text-on-tertiary">Rahul Pathology</h2>
+<div class="flex flex-col gap-2 text-on-tertiary-container">
+<p class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] mt-0.5">location_on</span>
+                    JFWV+2VF, Rajauli, Bihar 805125
+                </p>
+<p class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                    Mon - Sun: 7:00 AM - 8:00 PM
+                </p>
+<p class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+                    Emergency: +91 98765 43210
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-4 w-full md:w-1/3 mt-8 md:mt-0">
+<h3 class="font-label-sm text-label-sm uppercase tracking-wider text-on-tertiary opacity-80">Quick Links</h3>
+<ul class="flex flex-col gap-3">
+<!-- Determining Active State based on primarily being a landing page, so 'Home' is logically the context, though it's a single page -->
+<li><a class="text-secondary-fixed font-bold hover:text-secondary-fixed transition-colors" href="#">Home</a></li>
+<li><a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="#">Test Catalog</a></li>
+<li><a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="#">Book Appointment</a></li>
+<li><a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="w-full pt-8 mt-8 border-t border-on-tertiary-container/20 md:hidden"></div>
+<div class="w-full md:w-auto text-on-tertiary-container text-sm mt-8 md:mt-0 md:self-end">
+<p>© 2024 Rahul Pathology. JFWV+2VF, Rajauli, Bihar 805125. All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>
